@@ -196,3 +196,30 @@ footer {
     font-size: 32px;
   }
 }
+
+.tournament-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 500px;
+  margin-top: 25px;
+}
+
+.tournament-form label {
+  font-weight: bold;
+  color: #14251b;
+}
+
+.tournament-form input,
+.tournament-form select {
+  padding: 12px;
+  border: 1px solid #ccd5ce;
+  border-radius: 5px;
+  font-size: 15px;
+  background: white;
+  color: #17211b;
+}
+
+.tournament-form button {
+  margin-top: 15px;
+}

@@ -1,8 +1,19 @@
 import { useState } from 'react'
 import './App.css'
+import CreateTournament from './pages/CreateTournament'
+import Dashboard from './pages/Dashboard'
+import Teams from './pages/Teams'
+import Fixtures from './pages/Fixtures'
 
 function App() {
   const [page, setPage] = useState('Home')
+  const [tournament, setTournament] = useState(null)
+  const [teams, setTeams] = useState([])
+
+function handleCreateTournament(data) {
+  setTournament(data)
+  setPage('Dashboard')
+}
 
   const pages = [
     'Home',
@@ -101,8 +112,16 @@ function App() {
               </article>
             </section>
           </>
-        ) : (
-          <section className="page-content">
+   ) : page === 'Create Tournament' ? (
+  <CreateTournament onCreate={handleCreateTournament} />
+) : page === 'Dashboard' ? (
+  <Dashboard tournament={tournament} setPage={setPage} />
+) : page === 'Teams' ? (
+  <Teams teams={teams} setTeams={setTeams} setPage={setPage} />
+) : page === 'Fixtures' ? (
+  <Fixtures teams={teams} tournament={tournament} />
+) : (
+  <section className="page-content">
             <h1>{page}</h1>
             <p>This page is currently under development.</p>
           </section>
