@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import './App.css'
 import CreateTournament from './pages/CreateTournament'
 import Dashboard from './pages/Dashboard'
@@ -10,9 +10,39 @@ function App() {
   const [tournament, setTournament] = useState(null)
   const [teams, setTeams] = useState([])
 
-function handleCreateTournament(data) {
-  setTournament(data)
-  setPage('Dashboard')
+  useEffect(() => {
+  fetch('http://localhost:5000/api/tournaments')
+    .then(response => response.json())
+    .then(data => {
+      if (data.length > 0) {
+        setTournament(data[data.length - 1])
+      }
+    })
+    .catch(error => console.log(error))
+}, [])
+
+async function handleCreateTournament(data) {
+  try {
+    const response = await fetch('http://localhost:5000/api/tournaments', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(data)
+    })
+
+    if (!response.ok) {
+      throw new Error('Failed to save tournament')
+    }
+
+    const savedTournament = await response.json()
+
+    setTournament(savedTournament)
+    setTeams([])
+    setPage('Dashboard')
+  } catch (error) {
+    alert('Unable to save tournament. Please try again.')
+  }
 }
 
   const pages = [
