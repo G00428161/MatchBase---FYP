@@ -4,6 +4,7 @@ import CreateTournament from './pages/CreateTournament'
 import Dashboard from './pages/Dashboard'
 import Teams from './pages/Teams'
 import Fixtures from './pages/Fixtures'
+import Gallery from './pages/Gallery'
 
 function App() {
   const [page, setPage] = useState('Home')
@@ -53,7 +54,8 @@ async function handleCreateTournament(data) {
     'Reschedule',
     'Results',
     'League Table',
-    'Shop'
+    'Shop',
+    'Gallery'
   ]
 
   return (
@@ -80,7 +82,7 @@ async function handleCreateTournament(data) {
             <section className="hero">
               <div className="hero-content">
                 <p className="eyebrow">
-                  GRASSROOTS FOOTBALL MANAGEMENT
+                	FOOTBALL TOURNAMENT MANAGEMENT
                 </p>
 
                 <h1>Plan. Play. Manage.</h1>
@@ -108,9 +110,12 @@ async function handleCreateTournament(data) {
                 </div>
               </div>
 
-              <div className="hero-image">
-                Tournament Image
-              </div>
+            <div className="hero-image">
+  <img
+    src="/images/football.png"
+    alt="G	Local football match"
+  />
+</div>
             </section>
 
             <section className="features">
@@ -141,6 +146,21 @@ async function handleCreateTournament(data) {
                 </p>
               </article>
             </section>
+            <section className="gallery-section">
+  <h2>Football in Action</h2>
+  <p>Real players. Local communities. A shared passion for football.</p>
+
+  <div className="gallery-grid">
+    {[1, 2, 3].map(number => (
+      <img
+        key={number}
+        src={`/images/Picture${number}.jpeg`}
+        alt={`Local football photo ${number}`}
+        loading="lazy"
+      />
+    ))}
+  </div>
+</section>
           </>
    ) : page === 'Create Tournament' ? (
   <CreateTournament onCreate={handleCreateTournament} />
@@ -150,6 +170,8 @@ async function handleCreateTournament(data) {
   <Teams teams={teams} setTeams={setTeams} setPage={setPage} />
 ) : page === 'Fixtures' ? (
   <Fixtures teams={teams} tournament={tournament} />
+) : page === 'Gallery' ? (
+  <Gallery />
 ) : (
   <section className="page-content">
             <h1>{page}</h1>
@@ -159,7 +181,7 @@ async function handleCreateTournament(data) {
       </main>
 
       <footer>
-        MatchBase | Grassroots Football Management
+        MatchBase |  MatchBase | Football Tournament Management
       </footer>
     </div>
   )

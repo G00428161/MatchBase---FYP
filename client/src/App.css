@@ -223,3 +223,93 @@ footer {
 .tournament-form button {
   margin-top: 15px;
 }
+.hero-image {
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-section {
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+
+.gallery-section h2 {
+  font-size: 28px;
+  color: #14251b;
+  margin-bottom: 8px;
+}
+
+.gallery-section p {
+  color: #666;
+  margin-bottom: 24px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 1200px;
+  margin: 30px auto;
+}
+
+.gallery-grid img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  object-fit: cover;
+  background: #e8ede9;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.gallery-grid img:hover {
+  transform: scale(1.025);
+}
+.gallery-grid img:hover {
+  transform: scale(1.02);
+}
+
+@media (max-width: 768px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gallery-heading {
+  text-align: center;
+  margin: 20px auto 40px;
+}
+
+.gallery-heading span {
+  color: #237a43;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.gallery-heading h1 {
+  font-size: 42px;
+  color: #14251b;
+  margin: 10px 0;
+  font-weight: 800;
+}
+
+.gallery-heading p {
+  color: #666;
+  font-size: 16px;
+  margin: 0;
+}
