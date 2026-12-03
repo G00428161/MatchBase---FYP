@@ -5,11 +5,15 @@ import Dashboard from './pages/Dashboard'
 import Teams from './pages/Teams'
 import Fixtures from './pages/Fixtures'
 import Gallery from './pages/Gallery'
+import Register from './pages/Register'
+import Login from './pages/Login'
 
 function App() {
   const [page, setPage] = useState('Home')
   const [tournament, setTournament] = useState(null)
   const [teams, setTeams] = useState([])
+  const [user, setUser] = useState(null)
+const [token, setToken] = useState(null)
 
   useEffect(() => {
   fetch('http://localhost:5000/api/tournaments')
@@ -21,6 +25,47 @@ function App() {
     })
     .catch(error => console.log(error))
 }, [])
+
+useEffect(() => {
+  const savedToken = sessionStorage.getItem('matchbaseToken')
+
+  if (savedToken) {
+    fetch('http://localhost:5000/api/me', {
+      headers: {
+        Authorization: `Bearer ${savedToken}`
+      }
+    })
+      .then(response => {
+        if (!response.ok) {
+          throw new Error('Invalid session')
+        }
+
+        return response.json()
+      })
+      .then(data => {
+        setUser(data)
+        setToken(savedToken)
+      })
+      .catch(() => {
+        sessionStorage.removeItem('matchbaseToken')
+        setUser(null)
+        setToken(null)
+      })
+  }
+}, [])
+function handleLogin(userData, userToken) {
+  setUser(userData)
+  setToken(userToken)
+  sessionStorage.setItem('matchbaseToken', userToken)
+  setPage('Home')
+}
+
+function handleLogout() {
+  setUser(null)
+  setToken(null)
+  sessionStorage.removeItem('matchbaseToken')
+  setPage('Home')
+}
 
 async function handleCreateTournament(data) {
   try {
@@ -46,17 +91,19 @@ async function handleCreateTournament(data) {
   }
 }
 
-  const pages = [
-    'Home',
-    'Dashboard',
-    'Teams',
-    'Fixtures',
-    'Reschedule',
-    'Results',
-    'League Table',
-    'Shop',
-    'Gallery'
-  ]
+ const pages = [
+  'Home',
+  'Dashboard',
+  'Teams',
+  'Fixtures',
+  'Reschedule',
+  'Results',
+  'League Table',
+  'Shop',
+ 'Gallery',
+'Login',
+'Register'
+]
 
   return (
     <div className="app">
@@ -69,17 +116,34 @@ async function handleCreateTournament(data) {
     className="brand-icon"
   />
 </h2>
-        <nav>
-          {pages.map((item) => (
-            <button
-              key={item}
-              className={page === item ? 'active' : ''}
-              onClick={() => setPage(item)}
-            >
-              {item}
-            </button>
-          ))}
-        </nav>
+      <nav>
+  {pages
+    .filter(item => !user || (item !== 'Login' && item !== 'Register'))
+    .map(item => (
+      <button
+        key={item}
+        className={`${page === item ? 'active' : ''} ${item === 'Register' ? 'register-btn' : ''}`}
+        onClick={() => setPage(item)}
+      >
+        {item}
+      </button>
+    ))}
+
+  {user && (
+    <>
+      <span className="nav-username">
+        {user.username}
+      </span>
+
+      <button
+        className="logout-btn"
+        onClick={handleLogout}
+      >
+        Logout
+      </button>
+    </>
+  )}
+</nav>
       </header>
 
       <main className="main-content">
@@ -178,6 +242,10 @@ async function handleCreateTournament(data) {
   <Fixtures teams={teams} tournament={tournament} />
 ) : page === 'Gallery' ? (
   <Gallery />
+) : page === 'Register' ? (
+  <Register />
+) : page === 'Login' ? (
+  <Login onLogin={handleLogin} />
 ) : (
   <section className="page-content">
             <h1>{page}</h1>
