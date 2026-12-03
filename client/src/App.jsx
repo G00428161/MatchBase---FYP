@@ -61,8 +61,14 @@ async function handleCreateTournament(data) {
   return (
     <div className="app">
       <header className="navbar">
-        <h2 className="logo">Match<span>Base</span></h2>
-
+      <h2 className="logo">
+  Match<span>Base</span>
+  <img
+    src="/images/logo.png"
+    alt="MatchBase logo"
+    className="brand-icon"
+  />
+</h2>
         <nav>
           {pages.map((item) => (
             <button
