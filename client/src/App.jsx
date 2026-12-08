@@ -7,6 +7,7 @@ import Fixtures from './pages/Fixtures'
 import Gallery from './pages/Gallery'
 import Register from './pages/Register'
 import Login from './pages/Login'
+import Admin from './pages/Admin'
 
 function App() {
   const [page, setPage] = useState('Home')
@@ -14,6 +15,8 @@ function App() {
   const [teams, setTeams] = useState([])
   const [user, setUser] = useState(null)
 const [token, setToken] = useState(null)
+const canManage = user && tournament &&
+  (user.role === 'admin' || tournament.owner === user.id)
 
   useEffect(() => {
   fetch('http://localhost:5000/api/tournaments')
@@ -71,9 +74,10 @@ async function handleCreateTournament(data) {
   try {
     const response = await fetch('http://localhost:5000/api/tournaments', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
+     headers: {
+  'Content-Type': 'application/json',
+  Authorization: `Bearer ${token}`
+},
       body: JSON.stringify(data)
     })
 
@@ -98,11 +102,12 @@ async function handleCreateTournament(data) {
   'Fixtures',
   'Reschedule',
   'Results',
-  'League Table',
+   'League Table',
   'Shop',
- 'Gallery',
-'Login',
-'Register'
+  'Gallery',
+  'Admin',
+  'Login',
+  'Register'
 ]
 
   return (
@@ -119,6 +124,7 @@ async function handleCreateTournament(data) {
       <nav>
   {pages
     .filter(item => !user || (item !== 'Login' && item !== 'Register'))
+.filter(item => item !== 'Admin' || user?.role === 'admin')
     .map(item => (
       <button
         key={item}
@@ -166,7 +172,7 @@ async function handleCreateTournament(data) {
                 <div className="hero-buttons">
                   <button
                     className="primary-button"
-                    onClick={() => setPage('Create Tournament')}
+         onClick={() => setPage(user ? 'Create Tournament' : 'Login')}
                   >
                     Create Tournament
                   </button>
@@ -235,9 +241,27 @@ async function handleCreateTournament(data) {
    ) : page === 'Create Tournament' ? (
   <CreateTournament onCreate={handleCreateTournament} />
 ) : page === 'Dashboard' ? (
-  <Dashboard tournament={tournament} setPage={setPage} />
+ <Dashboard
+  tournament={tournament}
+  setPage={setPage}
+  user={user}
+/>
 ) : page === 'Teams' ? (
-  <Teams teams={teams} setTeams={setTeams} setPage={setPage} />
+  canManage ? (
+    <Teams teams={teams} setTeams={setTeams} setPage={setPage} />
+  ) : (
+    <section className="page-content">
+      <h1>Access Restricted</h1>
+      <p>Only the tournament owner or an admin can manage teams.</p>
+
+      <button
+        className="primary-button"
+        onClick={() => setPage('Dashboard')}
+      >
+        Back to Dashboard
+      </button>
+    </section>
+  )
 ) : page === 'Fixtures' ? (
   <Fixtures teams={teams} tournament={tournament} />
 ) : page === 'Gallery' ? (
@@ -246,6 +270,15 @@ async function handleCreateTournament(data) {
   <Register />
 ) : page === 'Login' ? (
   <Login onLogin={handleLogin} />
+) : page === 'Admin' ? (
+  user?.role === 'admin' ? (
+    <Admin token={token} />
+  ) : (
+    <section className="page-content">
+      <h1>Access Restricted</h1>
+      <p>Only administrators can access this page.</p>
+    </section>
+  )
 ) : (
   <section className="page-content">
             <h1>{page}</h1>

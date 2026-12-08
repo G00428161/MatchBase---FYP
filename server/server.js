@@ -8,6 +8,48 @@ const bcrypt = require('bcryptjs')
 const jwt = require('jsonwebtoken')
 const User = require('./models/User')
 
+async function requireAuth(req, res, next) {
+  try {
+    const authHeader = req.headers.authorization
+
+    if (!authHeader || !authHeader.startsWith('Bearer ')) {
+      return res.status(401).json({
+        message: 'Please log in first'
+      })
+    }
+
+    const token = authHeader.split(' ')[1]
+    const decoded = jwt.verify(token, process.env.JWT_SECRET)
+
+    const user = await User.findById(decoded.id)
+      .select('-password')
+
+    if (!user) {
+      return res.status(401).json({
+        message: 'User not found'
+      })
+    }
+
+    req.user = user
+    next()
+
+  } catch (error) {
+    return res.status(401).json({
+      message: 'Invalid or expired session'
+    })
+  }
+}
+
+function requireAdmin(req, res, next) {
+  if (req.user.role !== 'admin') {
+    return res.status(403).json({
+      message: 'Admin access required'
+    })
+  }
+
+  next()
+}
+
 const app = express()
 
 app.use(cors())
@@ -17,12 +59,29 @@ app.get('/', (req, res) => {
   res.send('MatchBase API is running')
 })
 
-app.post('/api/tournaments', async (req, res) => {
+app.post('/api/tournaments', requireAuth, async (req, res) => {
   try {
-    const tournament = await Tournament.create(req.body)
+    const tournament = await Tournament.create({
+      ...req.body,
+      owner: req.user._id
+    })
+
     res.status(201).json(tournament)
   } catch (error) {
     res.status(400).json({ error: error.message })
+  }
+})
+
+app.get('/api/admin/users', requireAuth, requireAdmin, async (req, res) => {
+  try {
+    const users = await User.find()
+      .select('username email role createdAt')
+
+    res.json(users)
+  } catch (error) {
+    res.status(500).json({
+      message: 'Unable to retrieve users'
+    })
   }
 })
 

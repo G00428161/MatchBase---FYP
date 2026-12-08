@@ -1,7 +1,18 @@
-function Dashboard({ tournament, setPage }) {
+function Dashboard({ tournament, setPage, user }) {
+  const canManage = user && tournament &&
+    (user.role === 'admin' || tournament.owner === user.id)
+
   return (
     <section className="page-content">
       <h1>Tournament Dashboard</h1>
+
+      <button
+        className="primary-button"
+        onClick={() => setPage(user ? 'Create Tournament' : 'Login')}
+        style={{ marginBottom: '20px' }}
+      >
+        Create Tournament
+      </button>
 
       {tournament ? (
         <div className="feature-card">
@@ -15,24 +26,17 @@ function Dashboard({ tournament, setPage }) {
           <p>Start Time: {tournament.startTime}</p>
           <p>End Time: {tournament.endTime}</p>
 
-          <button
-            className="primary-button"
-            onClick={() => setPage('Teams')}
-          >
-            Register Teams
-          </button>
+          {canManage && (
+            <button
+              className="primary-button"
+              onClick={() => setPage('Teams')}
+            >
+              Register Teams
+            </button>
+          )}
         </div>
       ) : (
-        <>
-          <p>No tournament created yet.</p>
-
-          <button
-            className="primary-button"
-            onClick={() => setPage('Create Tournament')}
-          >
-            Create Tournament
-          </button>
-        </>
+        <p>No tournament created yet.</p>
       )}
     </section>
   )
