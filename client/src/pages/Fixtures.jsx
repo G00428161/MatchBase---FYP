@@ -78,29 +78,80 @@ function Fixtures({ teams, tournament }) {
     setMessage('Fixtures generated successfully.')
   }
 
+
   return (
-    <section className="page-content">
+    <section className="page-content fixtures-page">
       <h1>Automatic Fixture Generator</h1>
       <p>Generate a schedule based on your tournament settings.</p>
 
-      <p>Registered Teams: {teams.length}</p>
-
-      <button
-        className="primary-button"
-        onClick={generateFixtures}
-      >
-        Generate Fixtures
-      </button>
-
-      <p>{message}</p>
-
-      {fixtures.map((match, index) => (
-        <div className="feature-card" key={index}>
-          <h3>{match.home} vs {match.away}</h3>
-          <p>Pitch: {match.pitch}</p>
-          <p>Start Time: {match.time}</p>
+      <div className="fixture-generator-card">
+        <div>
+          <h2>Generate Match Schedule</h2>
+          <p>Registered Teams: {teams.length}</p>
         </div>
-      ))}
+
+        <button
+          className="primary-button"
+          onClick={generateFixtures}
+        >
+          Generate Fixtures
+        </button>
+      </div>
+
+      {message && (
+        <p className="fixture-message" role="status">
+          {message}
+        </p>
+      )}
+
+      {fixtures.length > 0 && (
+        <div className="fixtures-heading">
+          <h2>Generated Fixtures</h2>
+          <span className="team-count">
+            {fixtures.length} Matches
+          </span>
+        </div>
+      )}
+
+      <div className="fixtures-grid">
+        {fixtures.map((match, index) => (
+          <div className="match-card" key={index}>
+
+            <div className="match-card-header">
+              <span>Match {index + 1}</span>
+              <span>Pitch {match.pitch}</span>
+            </div>
+
+            <div className="match-teams">
+
+              <div className="match-team">
+                <div className="team-initials">
+                  {match.home.slice(0, 2).toUpperCase()}
+                </div>
+                <h3>{match.home}</h3>
+              </div>
+
+              <div className="match-centre">
+                <h2>VS</h2>
+                <p>{match.time}</p>
+              </div>
+
+              <div className="match-team">
+                <div className="team-initials">
+                  {match.away.slice(0, 2).toUpperCase()}
+                </div>
+                <h3>{match.away}</h3>
+              </div>
+
+            </div>
+
+            <div className="match-card-footer">
+              Scheduled Match
+            </div>
+
+          </div>
+        ))}
+      </div>
     </section>
   )
 }

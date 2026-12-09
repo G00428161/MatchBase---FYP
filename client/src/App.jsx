@@ -161,7 +161,9 @@ async function handleCreateTournament(data) {
                 	FOOTBALL TOURNAMENT MANAGEMENT
                 </p>
 
-                <h1>Plan. Play. Manage.</h1>
+           <h1 className="hero-headline">
+  Plan. <span>Play.</span> Manage.
+</h1>
 
                 <p className="hero-description">
                   A simple platform for creating local football
@@ -194,47 +196,32 @@ async function handleCreateTournament(data) {
 </div>
             </section>
 
-            <section className="features">
-              <article className="feature-card">
-                <span>01</span>
-                <h3>Create a tournament</h3>
-                <p>
-                  Enter the event details and choose a
-                  competition format.
-                </p>
-              </article>
+         <section className="football-showcase">
+  <div className="football-videos">
 
-              <article className="feature-card">
-                <span>02</span>
-                <h3>Register teams</h3>
-                <p>
-                  Add participating teams and review the
-                  final team list.
-                </p>
-              </article>
+    <video autoPlay muted loop playsInline>
+      <source src="/videos/skill.mp4" type="video/mp4" />
+    </video>
 
-              <article className="feature-card">
-                <span>03</span>
-                <h3>Generate fixtures</h3>
-                <p>
-                  Create a schedule with pitches and
-                  rest times considered.
-                </p>
-              </article>
-            </section>
-            <section className="gallery-section">
-  <h2>Football in Action</h2>
-  <p>Real players. Local communities. A shared passion for football.</p>
+    <video autoPlay muted loop playsInline>
+      <source src="/videos/skills.mp4" type="video/mp4" />
+    </video>
 
-  <div className="gallery-grid">
-    {[1, 2, 3].map(number => (
-      <img
-        key={number}
-        src={`/images/Picture${number}.jpeg`}
-        alt={`Local football photo ${number}`}
-        loading="lazy"
-      />
-    ))}
+    <video autoPlay muted loop playsInline>
+      <source src="/videos/night.mp4" type="video/mp4" />
+    </video>
+
+  </div>
+
+  <div className="showcase-content">
+    <span>BUILT FOR THE BEAUTIFUL GAME</span>
+
+    <h2>Less planning. More football.</h2>
+
+    <p>
+      Everything you need to run your next football
+      tournament, all in one place.
+    </p>
   </div>
 </section>
           </>
@@ -288,7 +275,7 @@ async function handleCreateTournament(data) {
       </main>
 
       <footer>
-        MatchBase |  MatchBase | Football Tournament Management
+        MatchBase | Football Tournament Management
       </footer>
     </div>
   )
