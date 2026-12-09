@@ -8,11 +8,15 @@ import Gallery from './pages/Gallery'
 import Register from './pages/Register'
 import Login from './pages/Login'
 import Admin from './pages/Admin'
+import Results from './pages/Results'
+import LeagueTable from './pages/LeagueTable'
 
 function App() {
   const [page, setPage] = useState('Home')
   const [tournament, setTournament] = useState(null)
   const [teams, setTeams] = useState([])
+  const [fixtures, setFixtures] = useState([])
+const [results, setResults] = useState([])
   const [user, setUser] = useState(null)
 const [token, setToken] = useState(null)
 const canManage = user && tournament &&
@@ -88,8 +92,10 @@ async function handleCreateTournament(data) {
     const savedTournament = await response.json()
 
     setTournament(savedTournament)
-    setTeams([])
-    setPage('Dashboard')
+setTeams([])
+setFixtures([])
+setResults([])
+setPage('Dashboard')
   } catch (error) {
     alert('Unable to save tournament. Please try again.')
   }
@@ -235,7 +241,14 @@ async function handleCreateTournament(data) {
 />
 ) : page === 'Teams' ? (
   canManage ? (
-    <Teams teams={teams} setTeams={setTeams} setPage={setPage} />
+<Teams
+  teams={teams}
+  setTeams={setTeams}
+  setPage={setPage}
+  fixtures={fixtures}
+  setFixtures={setFixtures}
+  setResults={setResults}
+/>
   ) : (
     <section className="page-content">
       <h1>Access Restricted</h1>
@@ -250,7 +263,27 @@ async function handleCreateTournament(data) {
     </section>
   )
 ) : page === 'Fixtures' ? (
-  <Fixtures teams={teams} tournament={tournament} />
+<Fixtures
+  teams={teams}
+  tournament={tournament}
+  fixtures={fixtures}
+  setFixtures={setFixtures}
+  setResults={setResults}
+  canManage={canManage}
+/>
+) : page === 'Results' ? (
+  <Results
+    fixtures={fixtures}
+    results={results}
+    setResults={setResults}
+    canManage={canManage}
+  />
+) : page === 'League Table' ? (
+  <LeagueTable
+    teams={teams}
+    fixtures={fixtures}
+    results={results}
+  />
 ) : page === 'Gallery' ? (
   <Gallery />
 ) : page === 'Register' ? (

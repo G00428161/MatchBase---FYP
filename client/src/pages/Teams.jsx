@@ -1,28 +1,46 @@
 
 import { useState } from 'react'
 
-function Teams({ teams, setTeams, setPage }) {
+function Teams({ teams, setTeams, setPage, fixtures, setFixtures, setResults }) {
   const [teamName, setTeamName] = useState('')
 
-  function addTeam(e) {
-    e.preventDefault()
-
-    const name = teamName.trim()
-
-    if (name === '') return
-
-    if (teams.some(team => team.toLowerCase() === name.toLowerCase())) {
-      alert('This team is already registered.')
-      return
-    }
-
-    setTeams([...teams, name])
-    setTeamName('')
+  function confirmTeamChange() {
+  if (fixtures.length > 0) {
+    return window.confirm(
+      'Changing the teams will clear existing fixtures and results. Continue?'
+    )
   }
 
-  function removeTeam(name) {
-    setTeams(teams.filter(team => team !== name))
+  return true
+}
+
+function addTeam(e) {
+  e.preventDefault()
+
+  const name = teamName.trim()
+
+  if (name === '') return
+
+  if (teams.some(team => team.toLowerCase() === name.toLowerCase())) {
+    alert('This team is already registered.')
+    return
   }
+
+  if (!confirmTeamChange()) return
+
+  setTeams([...teams, name])
+  setFixtures([])
+  setResults([])
+  setTeamName('')
+}
+
+function removeTeam(name) {
+  if (!confirmTeamChange()) return
+
+  setTeams(teams.filter(team => team !== name))
+  setFixtures([])
+  setResults([])
+}
 
   return (
     <section className="page-content teams-page">

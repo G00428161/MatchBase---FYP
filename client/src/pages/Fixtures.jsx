@@ -1,7 +1,6 @@
 import { useState } from 'react'
 
-function Fixtures({ teams, tournament }) {
-  const [fixtures, setFixtures] = useState([])
+function Fixtures({ teams, tournament, fixtures, setFixtures, setResults, canManage }) {
   const [message, setMessage] = useState('')
 
   function toMinutes(time) {
@@ -17,6 +16,20 @@ function Fixtures({ teams, tournament }) {
   }
 
   function generateFixtures() {
+    if (!canManage) {
+  setMessage('Only the tournament owner or an admin can generate fixtures.')
+  return
+}
+
+if (fixtures.length > 0) {
+  const confirmed = window.confirm(
+    'Generating new fixtures will clear existing match results. Continue?'
+  )
+
+  if (!confirmed) return
+}
+
+setResults([])
     setFixtures([])
     setMessage('')
 
